@@ -39,8 +39,12 @@ We’ll keep offering FYGC for devices that ship with these components installed
 
 > [!IMPORTANT]
 > **Did an update to v1.2.0 leave FYGC showing FYGC-304 or missing from the dashboard?**
-> Leave FYGC installed. On routers using opkg, follow the
-> [v1.2.0 repair steps](docs/troubleshooting.md#fygc-304) before upgrading firmware.
+> **Leave FYGC installed and wait to upgrade firmware.** If your router uses opkg and already
+> has gl-open-repo, open **Applications → Plug-ins** in the GL.iNet admin panel. Refresh the list,
+> search for `gl-fygc-helper` and select **Update** for **1.2.1-1**. Use the Plug-ins page
+> even if FYGC tells you to avoid its own **Update FYGC** button.
+> Wait up to two minutes, reload the admin page and check the FYGC version and GoodCloud status.
+> [See FYGC-304 to check your package manager or use LuCI instead](docs/troubleshooting.md#fygc-304).
 
 **Upgrading from v1.0.x?** Finish any interrupted removal or restoration first. If you need
 your old cloud settings, restore GoodCloud with your current version before updating.
@@ -105,9 +109,9 @@ matched their original values after each step.
 
 On the Beryl AX, we tested fresh installation of the v1.2.1 candidate and upgrades from
 v1.1.0 and v1.2.0 on 4.11.5 (opkg) and 4.11.2-op25 beta 1 (apk). On 4.11.5, we also
-reproduced a failed dashboard update to v1.2.0 and verified that installing the corrected
-IPK over it cleared the repair warning. GoodCloud stayed removed and Dynamic DNS settings
-were unchanged.
+reproduced FYGC-304 after a failed update to v1.2.0. Selecting **Update** in **Applications → Plug-ins**
+upgraded FYGC directly from 1.2.0-1 to 1.2.1-1 through gl-open-repo and cleared FYGC-304.
+GoodCloud stayed removed and Dynamic DNS settings were unchanged.
 
 On the Beryl AX, we tested automatic removal after these firmware upgrades with
 **Keep Settings** enabled.

@@ -584,12 +584,20 @@ asks you to report the issue first.
 1. Connect to the router locally over Wi-Fi or Ethernet and back up its settings.
 2. [Check which package manager your router uses](../README.md#install-luci).
    If you see **Configure apk** or are unsure, skip this repair and report the problem below.
-3. If you see **Configure opkg**, follow the [LuCI IPK instructions](../README.md#install-ipk)
-   to verify and upload the corrected package over v1.2.0. **Do not uninstall FYGC first.**
-   If LuCI refuses the upgrade, stop and report the error.
-4. Wait up to two minutes, reload the admin page and reopen FYGC Helper. Check the version
-   and GoodCloud status. If only [FYGC-305](#fygc-305) remains, follow its steps to
-   finish setting up offline recovery before upgrading firmware.
+3. If you see **Configure opkg**, choose **one** of the following options.
+   **Do not uninstall FYGC first or use its own Update FYGC button.**
+   - **Already using gl-open-repo?** Close the FYGC warning if it appears. In the GL.iNet admin panel,
+     open **Applications → Plug-ins**. Select **Refresh** if the list doesn't refresh
+     automatically. Search for `gl-fygc-helper`. If the row shows **1.2.0-1** installed and
+     **1.2.1-1** available, select **Update** on that row and wait for **Installation succeeded**.
+   - **No gl-open-repo or no Update button?** Follow the [LuCI IPK instructions](../README.md#install-ipk)
+     to verify and upload the v1.2.1 package over v1.2.0.
+4. If the upgrade fails, stop and report the error below. Otherwise, reload the admin page
+   and reopen FYGC Helper. If you see **FYGC-201** (busy), give it up to two minutes, then
+   select **Check status**.
+5. Confirm FYGC shows **1.2.1**, the repair warning is gone and GoodCloud is in the state
+   you expect. If only [FYGC-305](#fygc-305) remains, follow its steps to finish setting up
+   offline recovery before upgrading firmware.
 
 **For other versions, or if the panel is still missing or FYGC-304 remains**, [open a GitHub issue][report].
 Include your router model, firmware version, FYGC version if known and how you updated.
